@@ -81,7 +81,7 @@ body.lang-ar{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
 .gallery-grid img{display:block;height:auto;max-height:420px;object-fit:contain;background:var(--surface-2);padding:10px}
 .gallery-grid figcaption{display:grid;gap:3px;padding:14px 18px;color:var(--text)}.gallery-grid figcaption span{font-size:12px;color:var(--muted)}
 .language-controls{margin-inline-start:8px}
-.language-current,.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:8px 11px;border-radius:9px;cursor:pointer;font:600 12px inherit;min-width:42px}
+.language-current,.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:8px 11px;border-radius:9px;cursor:pointer;font:600 12px "Vazirmatn",sans-serif;min-width:42px}
 .theme-toggle{font-size:17px;line-height:1}.theme-toggle:hover,.language-current:hover{border-color:var(--accent);color:var(--accent)}
 .language-menu{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px}
 .language-menu button{color:var(--text);font-family:inherit;border-radius:7px}.language-menu button:hover,.language-menu button.selected{background:var(--surface-2);color:var(--accent)}
