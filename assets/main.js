@@ -89,35 +89,94 @@ ar:{
 
 }
 };
-const labels={fa:{title:"زبان خود را انتخاب کنید",sub:"برای ادامه، زبان موردنظر را انتخاب کنید",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ادامه به سایت"},en:{title:"Choose your language",sub:"Select your preferred language to continue",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"Continue to website"},ar:{title:"اختر لغتك",sub:"اختر اللغة المفضلة للمتابعة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"متابعة إلى الموقع"}};
-const langNames={fa:"فارسی / دری",en:"English",ar:"العربية"};
-function setLanguage(lang){if(!["fa","en","ar"].includes(lang))lang="fa";localStorage.setItem("sfp-language",lang);document.documentElement.lang=lang==="fa"?"fa":lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";const dict=translations[lang]||{};document.querySelectorAll("body *").forEach(el=>{if(el.children.length===0&&el.textContent.trim()){if(!el.dataset.sourceText)el.dataset.sourceText=el.textContent.trim();const original=el.dataset.sourceText;el.textContent=dict[original]||original;}});document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.sourcePlaceholder)el.dataset.sourcePlaceholder=el.placeholder;el.placeholder=dict[el.dataset.sourcePlaceholder]||el.dataset.sourcePlaceholder;});document.querySelectorAll("img[alt]").forEach(el=>{if(!el.dataset.sourceAlt)el.dataset.sourceAlt=el.alt;el.alt=dict[el.dataset.sourceAlt]||el.dataset.sourceAlt;});const page=location.pathname.split("/").pop()||"index.html";const pageTitles={ "index.html":{fa:"سپاهان فلز پامیر | تولیدکننده لولای درب",en:"Sepahan Felez Pamir | Door Hinge Manufacturer",ar:"سباهان فلز بامير | مصنع مفصلات الأبواب"},"products.html":{fa:"محصولات | سپاهان فلز پامیر",en:"Products | Sepahan Felez Pamir",ar:"المنتجات | سباهان فلز بامير"},"gallery.html":{fa:"گالری تصاویر | سپاهان فلز پامیر",en:"Gallery | Sepahan Felez Pamir",ar:"معرض الصور | سباهان فلز بامير"},"about.html":{fa:"درباره ما | سپاهان فلز پامیر",en:"About | Sepahan Felez Pamir",ar:"من نحن | سباهان فلز بامير"},"contact.html":{fa:"تماس با ما | سپاهان فلز پامیر",en:"Contact | Sepahan Felez Pamir",ar:"اتصل بنا | سباهان فلز بامير"}};document.title=pageTitles[page]?.[lang]||"Sepahan Felez Pamir";document.body.classList.toggle("lang-en",lang==="en");document.body.classList.toggle("lang-ar",lang==="ar");document.querySelectorAll(".language-current").forEach(el=>el.textContent=lang.toUpperCase());document.querySelectorAll(".language-menu button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===lang));}
-function openPicker(force=false){if(!force&&localStorage.getItem("sfp-language"))return;const overlay=document.createElement("div");overlay.className="language-overlay";overlay.innerHTML='<section class="language-glass" role="dialog" aria-modal="true" aria-labelledby="language-title"><div class="language-emblem"><span class="emblem-blue"></span><span class="emblem-white"></span><span class="emblem-red"></span></div><p class="language-kicker">SEPAHAN FELEZ PAMIR · GLOBAL</p><h2 id="language-title"></h2><p class="language-sub"></p><div class="language-options"><button data-lang="fa"><b>فا</b><span>فارسی / دری</span><i>›</i></button><button data-lang="en"><b>EN</b><span>English</span><i>›</i></button><button data-lang="ar"><b>عر</b><span>العربية</span><i>›</i></button></div><button class="language-continue" disabled></button><small class="language-foot">PRECISION · QUALITY · TRUST</small></section></div>';document.body.appendChild(overlay);let chosen=localStorage.getItem("sfp-language")||"";function update(){const l=chosen||"fa",t=labels[l];overlay.querySelector("#language-title").textContent=t.title;overlay.querySelector(".language-sub").textContent=t.sub;overlay.querySelector(".language-continue").textContent=t.continue;overlay.querySelector(".language-continue").disabled=!chosen;overlay.querySelectorAll(".language-options button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===chosen));}overlay.querySelectorAll(".language-options button").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.lang;update();}));overlay.querySelector(".language-continue").addEventListener("click",()=>{setLanguage(chosen);overlay.remove();});update();}
-document.querySelectorAll(".brand-mark").forEach(el=>el.innerHTML='<svg viewBox="0 0 64 64" aria-label="SP logo"><path d="M8 9h48v46H8z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 9h16v46H8z" fill="#1769aa"/><path d="M40 9h16v46H40z" fill="#d93642"/><path d="M24 9h16v46H24z" fill="#fff"/><path d="M16 43c8-20 23-22 32-8M16 21c7 12 20 17 32 8" fill="none" stroke="#111820" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#d93642"/></svg>');
-document.querySelectorAll(".menu-toggle").forEach(button=>button.addEventListener("click",()=>document.querySelector(".nav")?.classList.toggle("open")));
-const header=document.querySelector(".site-header");if(header){const controls=document.createElement("div");controls.className="language-controls";controls.innerHTML='<button class="language-current" aria-label="Change language">FA</button><div class="language-menu"><button data-lang="fa">فارسی / دری</button><button data-lang="en">English</button><button data-lang="ar">العربية</button></div>';header.appendChild(controls);controls.querySelector(".language-current").addEventListener("click",()=>controls.classList.toggle("show-languages"));controls.querySelectorAll(".language-menu button").forEach(b=>b.addEventListener("click",()=>{setLanguage(b.dataset.lang);controls.classList.remove("show-languages");}));}
 
-/* Dark theme is the first-visit default; the selected theme is remembered. */
-const root=document.documentElement;
-function applyTheme(theme){
- const next=theme==="light"?"light":"dark";
- root.dataset.theme=next;
- try{localStorage.setItem("sfp-theme",next)}catch(e){}
- document.querySelectorAll(".theme-toggle").forEach(b=>{
-  b.textContent=next==="dark"?"☀":"☾";
-  b.setAttribute("aria-label",next==="dark"?"Switch to light theme":"Switch to dark theme");
-  b.setAttribute("title",next==="dark"?"تم روز":"تم شب");
- });
+const extra={
+en:{
+"تولید تخصصی لولای درب":"DOOR HINGE MANUFACTURING",
+"اتصالِ مطمئن،":"Reliable connections,",
+"کیفیت ماندگار":"lasting quality",
+"سپاهان فلز پامیر؛ تولیدکننده لولای درب با تمرکز بر کیفیت ساخت، استحکام و عملکرد مطمئن.":"Sepahan Felez Pamir manufactures door hinges with a focus on build quality, strength and dependable performance.",
+"مشاهده محصولات":"Explore products","درخواست مشاوره":"Request an enquiry",
+"مهندسی‌شده برای عملکردی دقیق و ماندگار":"Designed for dependable, lasting performance",
+"جزئیات کوچک،":"Small details,","تفاوت‌های بزرگ می‌سازند.":"make a big difference.",
+"در تولید لولای درب، کیفیت در جزئیات ساخت، استحکام قطعات و عملکرد روان محصول دیده می‌شود. تمرکز فعلی سپاهان فلز پامیر بر تولید لولای درب است.":"In door hinge manufacturing, quality is reflected in construction details, component strength and smooth operation. Sepahan Felez Pamir currently focuses on door hinges.",
+"تولید تخصصی لولای درب":"Specialist door hinge manufacturing",
+"لولای درب":"Door hinge",
+"این تصویر، محصول تولیدی سپاهان فلز پامیر را نشان می‌دهد: لولای درب فلزی با ظاهر نقره‌ای. تصویر شامل ۱۲ عدد از محصول است.":"The photograph shows Sepahan Felez Pamir's door hinge product. Twelve pieces are shown.",
+"نوع محصول: لولای درب":"Product: Door hinge","ظاهر: فلزی با رنگ نقره‌ای":"Appearance: Silver-tone metal","تعداد در تصویر: ۱۲ عدد":"Quantity shown: 12 pieces",
+"ابعاد، جنس آلیاژ، ظرفیت تحمل بار، نوع پوشش و بسته‌بندی هنوز تأیید نشده‌اند. برای دریافت مشخصات فنی و قیمت، با واحد فروش تماس بگیرید.":"Dimensions, alloy grade, load rating, finish and packaging have not yet been verified. Contact the company for confirmed specifications and pricing.",
+"درخواست مشخصات و قیمت ←":"Request specifications & pricing →",
+"سپاهان فلز پامیر در حال حاضر بر تولید لولای درب تمرکز دارد. هدف مجموعه، ارائه محصولی کاربردی و قابل اعتماد با توجه به کیفیت ساخت و نیاز مشتریان است.":"Sepahan Felez Pamir currently focuses on manufacturing door hinges, with attention to product quality and customer requirements.",
+"ما باور داریم لولای درب باید در کنار ساخت دقیق، عملکردی مطمئن و دوام مناسب داشته باشد.":"We believe a door hinge should combine precise construction, dependable operation and durability.",
+"تلفن:":"Phone:","نشانی:":"Address:","ایمیل:":"Email:",
+"ارسال پیام":"Send an enquiry","نام و نام خانوادگی":"Full name","شماره تماس":"Phone number","موضوع پیام":"Subject","پیام شما":"Your message","ثبت پیام ←":"Prepare email →",
+"برای دریافت مشاوره، اطلاعات محصولات و همکاری با ما در ارتباط باشید.":"Contact us for product information, enquiries and business cooperation.",
+"بیایید درباره نیاز پروژه شما صحبت کنیم.":"Let's discuss your project requirements.",
+"اصفهان، شهرک صنعتی بزرگ، خیابان کارآفرینان ۱۰، پلاک ۱۳":"No. 13, Karafarinan 10, Isfahan Industrial Estate, Isfahan, Iran",
+"این فرم در نسخه نمایشی است و هنوز به ایمیل یا سامانه دریافت پیام متصل نشده است.":"The form opens a pre-filled email in your mail app; it does not send automatically."
+},
+ar:{
+"تولید تخصصی لولای درب":"تصنيع مفصلات الأبواب",
+"اتصالِ مطمئن،":"وصلات موثوقة،","کیفیت ماندگار":"وجودة تدوم",
+"سپاهان فلز پامیر؛ تولیدکننده لولای درب با تمرکز بر کیفیت ساخت، استحکام و عملکرد مطمئن.":"سباهان فلز بامير شركة متخصصة في تصنيع مفصلات الأبواب مع التركيز على جودة التصنيع والمتانة والأداء الموثوق.",
+"مشاهده محصولات":"استكشف المنتجات","درخواست مشاوره":"طلب استشارة",
+"مهندسی‌شده برای عملکردی دقیق و ماندگار":"مصممة لأداء دقيق وموثوق يدوم طويلاً",
+"جزئیات کوچک،":"تفاصيل صغيرة،","تفاوت‌های بزرگ می‌سازند.":"تصنع فروقاً كبيرة.",
+"در تولید لولای درب، کیفیت در جزئیات ساخت، استحکام قطعات و عملکرد روان محصول دیده می‌شود. تمرکز فعلی سپاهان فلز پامیر بر تولید لولای درب است.":"في تصنيع مفصلات الأبواب تظهر الجودة في دقة التصنيع ومتانة القطع وسلاسة الأداء. يتركز نشاط سباهان فلز بامير حالياً على إنتاج مفصلات الأبواب.",
+"لولای درب":"مفصلة باب",
+"این تصویر، محصول تولیدی سپاهان فلز پامیر را نشان می‌دهد: لولای درب فلزی با ظاهر نقره‌ای. تصویر شامل ۱۲ عدد از محصول است.":"تعرض الصورة منتج سباهان فلز بامير من مفصلات الأبواب المعدنية الفضية، وتظهر 12 قطعة.",
+"نوع محصول: لولای درب":"المنتج: مفصلة باب","ظاهر: فلزی با رنگ نقره‌ای":"المظهر: معدن بلون فضي","تعداد در تصویر: ۱۲ عدد":"العدد في الصورة: 12 قطعة",
+"ابعاد، جنس آلیاژ، ظرفیت تحمل بار، نوع پوشش و بسته‌بندی هنوز تأیید نشده‌اند. برای دریافت مشخصات فنی و قیمت، با واحد فروش تماس بگیرید.":"لم يتم تأكيد الأبعاد أو نوع السبيكة أو الحمولة أو الطلاء أو التغليف بعد. يرجى التواصل مع الشركة للحصول على المواصفات والأسعار المؤكدة.",
+"درخواست مشخصات و قیمت ←":"طلب المواصفات والأسعار ←",
+"سپاهان فلز پامیر در حال حاضر بر تولید لولای درب تمرکز دارد. هدف مجموعه، ارائه محصولی کاربردی و قابل اعتماد با توجه به کیفیت ساخت و نیاز مشتریان است.":"تركز سباهان فلز بامير حالياً على تصنيع مفصلات الأبواب مع الاهتمام بجودة المنتج واحتياجات العملاء.",
+"ما باور داریم لولای درب باید در کنار ساخت دقیق، عملکردی مطمئن و دوام مناسب داشته باشد.":"نؤمن بأن مفصلة الباب يجب أن تجمع بين دقة التصنيع والأداء الموثوق والمتانة.",
+"تلفن:":"الهاتف:","نشانی:":"العنوان:","ایمیل:":"البريد الإلكتروني:",
+"ارسال پیام":"إرسال استفسار","نام و نام خانوادگی":"الاسم الكامل","شماره تماس":"رقم الهاتف","موضوع پیام":"الموضوع","پیام شما":"رسالتك","ثبت پیام ←":"إعداد البريد ←",
+"اصفهان، شهرک صنعتی بزرگ، خیابان کارآفرینان ۱۰، پلاک ۱۳":"رقم 13، شارع كارآفرينان 10، المنطقة الصناعية الكبرى، أصفهان، إيران",
+"این فرم در نسخه نمایشی است و هنوز به ایمیل یا سامانه دریافت پیام متصل نشده است.":"يفتح النموذج رسالة بريد إلكتروني جاهزة في تطبيق البريد لديك، ولا يرسلها تلقائياً."
+}};
+Object.keys(extra).forEach(l=>Object.assign(translations[l],extra[l]));
+const labels={fa:{title:"به سپاهان فلز پامیر خوش آمدید",sub:"برای ورود به وب‌سایت، زبان خود را انتخاب کنید",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت"},en:{title:"Welcome to Sepahan Felez Pamir",sub:"Choose your language to explore our company",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"Enter website"},ar:{title:"مرحباً بكم في سباهان فلز بامير",sub:"اختر لغتك لاستكشاف شركتنا",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"دخول الموقع"}};
+function setLanguage(lang){
+ if(!["fa","en","ar"].includes(lang))lang="fa";
+ try{localStorage.setItem("sfp-language",lang)}catch(e){}
+ document.documentElement.lang=lang==="fa"?"fa":lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ const dict=translations[lang]||{};
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const raw=n.nodeValue;const key=raw.trim();if(!key)return;if(!n.__sfpOriginal)n.__sfpOriginal=raw;const original=n.__sfpOriginal.trim();if(dict[original])n.nodeValue=n.__sfpOriginal.replace(original,dict[original]);});
+ document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.origPlaceholder)el.dataset.origPlaceholder=el.placeholder;el.placeholder=dict[el.dataset.origPlaceholder]||el.dataset.origPlaceholder;});
+ document.querySelectorAll("img[alt]").forEach(el=>{if(!el.dataset.origAlt)el.dataset.origAlt=el.alt;el.alt=dict[el.dataset.origAlt]||el.dataset.origAlt;});
+ const page=location.pathname.split("/").pop()||"index.html";
+ const titles={"index.html":["سپاهان فلز پامیر | تولیدکننده لولای درب","Sepahan Felez Pamir | Door Hinge Manufacturer","سباهان فلز بامير | مصنع مفصلات الأبواب"],"products.html":["محصولات | سپاهان فلز پامیر","Products | Sepahan Felez Pamir","المنتجات | سباهان فلز بامير"],"gallery.html":["گالری تصاویر | سپاهان فلز پامیر","Gallery | Sepahan Felez Pamir","معرض الصور | سباهان فلز بامير"],"about.html":["درباره ما | سپاهان فلز پامیر","About us | Sepahan Felez Pamir","من نحن | سباهان فلز بامير"],"contact.html":["تماس با ما | سپاهان فلز پامیر","Contact | Sepahan Felez Pamir","اتصل بنا | سباهان فلز بامير"]};
+ document.title=(titles[page]||titles["index.html"])[["fa","en","ar"].indexOf(lang)];
+ document.body.classList.toggle("lang-en",lang==="en");document.body.classList.toggle("lang-ar",lang==="ar");
+ document.querySelectorAll(".language-current").forEach(el=>el.textContent=lang.toUpperCase());
+ document.querySelectorAll(".language-menu button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===lang));
 }
-let initialTheme="dark";
-try{initialTheme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}
+function openPicker(force=false){
+ let saved="";try{saved=localStorage.getItem("sfp-language")||""}catch(e){}
+ if(saved&&!force)return;
+ const overlay=document.createElement("div");overlay.className="language-overlay";
+ overlay.innerHTML='<section class="language-glass" role="dialog" aria-modal="true" aria-labelledby="language-title"><div class="glass-logo"><span>SP</span></div><p class="language-kicker">SEPAHAN FELEZ PAMIR · GLOBAL</p><h2 id="language-title"></h2><p class="language-sub"></p><div class="language-options"><button type="button" data-lang="fa"><b>فا</b><span>فارسی / دری</span><i>←</i></button><button type="button" data-lang="en"><b>EN</b><span>English</span><i>→</i></button><button type="button" data-lang="ar"><b>عر</b><span>العربية</span><i>←</i></button></div><button class="language-continue" type="button" disabled></button><small class="language-foot">PRECISION · QUALITY · TRUST</small></section>';
+ document.body.appendChild(overlay);let chosen="";
+ function render(){const t=labels[chosen||"fa"];overlay.querySelector("#language-title").textContent=t.title;overlay.querySelector(".language-sub").textContent=t.sub;overlay.querySelector(".language-continue").textContent=t.continue;overlay.querySelector(".language-continue").disabled=!chosen;overlay.querySelectorAll(".language-options button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===chosen));}
+ overlay.querySelectorAll(".language-options button").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.lang;render()}));
+ overlay.querySelector(".language-continue").addEventListener("click",()=>{setLanguage(chosen);overlay.remove()});render();
+}
+document.querySelectorAll(".brand-mark").forEach(el=>el.innerHTML='<svg viewBox="0 0 64 64" aria-label="SP"><rect x="2" y="2" width="60" height="60" rx="14" fill="#102b43" stroke="#6bb8ef" stroke-width="2"/><path d="M13 18h38M13 32h38M13 46h38" stroke="#fff" stroke-opacity=".22"/><text x="32" y="41" text-anchor="middle" font-family="Arial" font-size="24" font-weight="800" fill="#fff">SP</text><path d="M45 10h8v8" fill="none" stroke="#d93642" stroke-width="3"/></svg>');
+document.querySelectorAll(".menu-toggle").forEach(b=>b.addEventListener("click",()=>document.querySelector(".nav")?.classList.toggle("open")));
+const header=document.querySelector(".site-header");
 if(header){
- const themeButton=document.createElement("button");
- themeButton.className="theme-toggle";themeButton.type="button";
- themeButton.addEventListener("click",()=>applyTheme(root.dataset.theme==="dark"?"light":"dark"));
- header.appendChild(themeButton);
+ const controls=document.createElement("div");controls.className="language-controls";
+ controls.innerHTML='<button class="language-current" type="button" aria-label="Change language">FA</button><div class="language-menu"><button type="button" data-lang="fa">فارسی / دری</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div>';
+ header.appendChild(controls);controls.querySelector(".language-current").addEventListener("click",()=>controls.classList.toggle("show-languages"));
+ controls.querySelectorAll(".language-menu button").forEach(b=>b.addEventListener("click",()=>{setLanguage(b.dataset.lang);controls.classList.remove("show-languages")}));
+ const theme=document.createElement("button");theme.className="theme-toggle";theme.type="button";theme.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));header.appendChild(theme);
 }
-applyTheme(initialTheme);
-\ndocument.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const msg=form.querySelector(".form-message");if(msg)msg.textContent="از پیام شما سپاسگزاریم. برای ارسال واقعی فرم، اتصال به ایمیل یا سامانه پیام‌رسان لازم است.";}));
-const saved=localStorage.getItem("sfp-language");if(saved)setLanguage(saved);openPicker();
+function applyTheme(t){const v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("sfp-theme",v)}catch(e){}document.querySelectorAll(".theme-toggle").forEach(b=>{b.textContent=v==="dark"?"☀":"☾";b.title=v==="dark"?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)})}
+let theme="dark";try{theme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}applyTheme(theme);
+document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(d.get("subject")||"Website enquiry - Sepahan Felez Pamir");const body=encodeURIComponent("Name: "+d.get("name")+"\nPhone: "+d.get("phone")+"\n\n"+d.get("message"));location.href="mailto:faridmasumi@yahoo.com?subject="+subject+"&body="+body;}));
+let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);openPicker();
 })();
