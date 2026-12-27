@@ -128,7 +128,7 @@ body.lang-en{font-family:Inter,"Vazirmatn",sans-serif}body.lang-ar{font-family:"
 .product-feature-image img{width:100%;height:auto;max-height:560px;object-fit:contain}
 .gallery-grid figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .gallery-grid img{object-fit:contain;background:#f7f9fb;padding:12px;height:auto;max-height:480px}
-.language-controls{margin-inline-start:10px;position:relative}.language-current,.theme-toggle{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;font:600 12px inherit;min-width:42px}
+.language-controls{margin-inline-start:10px;position:relative}.language-current,.theme-toggle{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;font:600 12px "Vazirmatn",sans-serif;min-width:42px}
 .theme-toggle{font-size:18px}.language-menu{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
 .language-menu button{color:var(--text);font:inherit}.language-menu button:hover,.language-menu button.selected{background:var(--surface2);color:var(--accent)}
 .language-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:linear-gradient(130deg,#061321dc,#081c2cbb),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center/cover;backdrop-filter:blur(12px)}
@@ -141,3 +141,7 @@ body.lang-en{font-family:Inter,"Vazirmatn",sans-serif}body.lang-ar{font-family:"
 :root[data-theme=light] .site-header{background:#ffffffed}:root[data-theme=light] .footer{background:#e8eef5;color:#172c40}:root[data-theme=light] .footer .brand b{color:#172c40}:root[data-theme=light] .dark-section{background:linear-gradient(140deg,#173b58,#102b43)}:root[data-theme=light] .product-card{background:#fff}
 @media(max-width:800px){.site-header{height:72px;padding-inline:5%;gap:8px}.nav{top:72px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav a{color:var(--text)}.brand b{font-size:12px}.brand-mark{width:44px;height:44px}.language-controls{margin-inline-start:auto}.hero{min-height:580px}.hero-content{max-width:100%}.section{padding-block:65px}}
 @media(max-width:480px){.language-glass{padding:27px 20px}.hero h1{font-size:clamp(38px,11vw,54px)}.page-hero h1{font-size:36px}.product-feature{grid-template-columns:1fr}}
+
+/* Make the company's actual submitted hinge photograph the hero focal point. */
+.hero{background-image:linear-gradient(90deg,rgba(6,19,33,.98),rgba(7,23,39,.84) 45%,rgba(8,26,42,.12)),url("hinge-cylindrical-12.svg");background-size:cover,min(54vw,650px);background-position:center,left 7% center;background-repeat:no-repeat}
+@media(max-width:800px){.hero{background-image:linear-gradient(90deg,rgba(6,19,33,.94),rgba(7,23,39,.72)),url("hinge-cylindrical-12.svg");background-size:cover, min(88vw,430px);background-position:center,center 94%;padding-bottom:210px}}
