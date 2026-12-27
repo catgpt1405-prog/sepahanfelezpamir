@@ -151,8 +151,35 @@ ar:{
 "با ثبت فرم، برنامه ایمیل شما با متن آماده باز می‌شود؛ برای ارسال، پیام را از طریق ایمیل خودتان بفرستید.":"عند إرسال النموذج، سيتم فتح رسالة بريد إلكتروني جاهزة في تطبيق البريد لديك. يجب عليك إرسالها بنفسك.",
 "گالری لولای درب":"معرض مفصلات الأبواب","تصویر محصول تولیدی سپاهان فلز پامیر؛ لولای درب":"صورة منتج مفصلات الأبواب من سباهان فلز بامير","مجموعه ۱۲ عددی در تصویر ارسالی":"مجموعة من 12 قطعة في الصورة المقدمة","تصویر اصلی این صفحه از محصول واقعی ارسالی شرکت است. تصاویر محیط نصب و سایر مدل‌ها پس از دریافت عکس‌های تأییدشده کارخانه افزوده خواهند شد.":"تستخدم هذه الصفحة الصورة الحقيقية للمنتج التي قدمتها الشركة. يمكن إضافة صور التركيب والموديلات الأخرى عند توفر صور معتمدة من المصنع."
 }};
+
 Object.keys(finishingTranslations).forEach(l=>Object.assign(translations[l],finishingTranslations[l]));
-const labels={fa:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"},en:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"},ar:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"}};
+const finalCopy={
+en:{
+"تولید تخصصی لولای درب":"Specialist Door Hinge Manufacturing",
+"به دنبال لولای درب باکیفیت هستید؟":"Looking for dependable door hinges?",
+"نگاهی به دنیای اتصالات، فلز و طراحی":"A closer look at our product and craftsmanship",
+"تصاویر این نسخه برای نمایش اولیه و الهام بصری استفاده شده‌اند. برای نسخه نهایی بهتر است عکس واقعی محصولات و تولیدات شرکت جایگزین شوند.":"The gallery features the authentic product photograph supplied by the company. More verified product and factory photos can be added as they become available.",
+"از طریق راه‌های ارتباطی شرکت با ما تماس بگیرید یا فرم روبه‌رو را تکمیل کنید. اطلاعات تماس دقیق پس از دریافت از مجموعه در این بخش قرار می‌گیرد.":"Call or email us using the contact details shown here, or prepare an enquiry using the form.",
+"برای پروژه بعدی آماده‌ایم":"Ready for your next project",
+"به دنبال لولای درب باکیفیت هستید؟":"Looking for dependable door hinges?",
+"درخواست مشخصات و قیمت ←":"Request specifications & pricing →",
+"لولای درب تولید سپاهان فلز پامیر":"Door hinges by Sepahan Felez Pamir",
+"تصویر محصول ارائه‌شده از سوی مجموعه؛ لولاهای استوانه‌ای با بدنه فلزی و پرداخت نقره‌ای. این تصویر، مجموعه‌ای ۱۲ عددی را نشان می‌دهد.":"Authentic product photograph supplied by the company, showing a set of 12 cylindrical metal door hinges."
+},
+ar:{
+"تولید تخصصی لولای درب":"تصنيع متخصص لمفصلات الأبواب",
+"به دنبال لولای درب باکیفیت هستید؟":"هل تبحثون عن مفصلات أبواب موثوقة؟",
+"نگاهی به دنیای اتصالات، فلز و طراحی":"نظرة على منتجاتنا وجودة التصنيع",
+"تصاویر این نسخه برای نمایش اولیه و الهام بصری استفاده شده‌اند. برای نسخه نهایی بهتر است عکس واقعی محصولات و تولیدات شرکت جایگزین شوند.":"يعرض المعرض صورة المنتج الحقيقية التي قدمتها الشركة. ويمكن إضافة المزيد من صور المنتجات والمصنع المعتمدة عند توفرها.",
+"از طریق راه‌های ارتباطی شرکت با ما تماس بگیرید یا فرم روبه‌رو را تکمیل کنید. اطلاعات تماس دقیق پس از دریافت از مجموعه در این بخش قرار می‌گیرد.":"اتصلوا بنا أو راسلونا باستخدام بيانات الاتصال المعروضة هنا، أو أعدّوا استفساراً عبر النموذج.",
+"برای پروژه بعدی آماده‌ایم":"جاهزون لمشروعكم القادم",
+"به دنبال لولای درب باکیفیت هستید؟":"هل تبحثون عن مفصلات أبواب موثوقة؟",
+"درخواست مشخصات و قیمت ←":"طلب المواصفات والأسعار ←",
+"لولای درب تولید سپاهان فلز پامیر":"مفصلات أبواب من سباهان فلز بامير",
+"تصویر محصول ارائه‌شده از سوی مجموعه؛ لولاهای استوانه‌ای با بدنه فلزی و پرداخت نقره‌ای. این تصویر، مجموعه‌ای ۱۲ عددی را نشان می‌دهد.":"صورة المنتج الأصلية التي قدمتها الشركة، وتعرض مجموعة من 12 مفصلة باب معدنية أسطوانية."
+}};
+Object.keys(finalCopy).forEach(l=>Object.assign(translations[l],finalCopy[l]));
+const labels={fa:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"},en:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"},ar:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"}};
 function setLanguage(lang){
  if(!["fa","en","ar"].includes(lang))lang="fa";
  try{localStorage.setItem("sfp-language",lang)}catch(e){}
@@ -168,6 +195,8 @@ function setLanguage(lang){
  const page=location.pathname.split("/").pop()||"index.html";
  const titles={"index.html":["سپاهان فلز پامیر | تولیدکننده لولای درب","Sepahan Felez Pamir | Door Hinge Manufacturer","سباهان فلز بامير | مصنع مفصلات الأبواب"],"products.html":["محصولات | سپاهان فلز پامیر","Products | Sepahan Felez Pamir","المنتجات | سباهان فلز بامير"],"gallery.html":["گالری تصاویر | سپاهان فلز پامیر","Gallery | Sepahan Felez Pamir","معرض الصور | سباهان فلز بامير"],"about.html":["درباره ما | سپاهان فلز پامیر","About us | Sepahan Felez Pamir","من نحن | سباهان فلز بامير"],"contact.html":["تماس با ما | سپاهان فلز پامیر","Contact | Sepahan Felez Pamir","اتصل بنا | سباهان فلز بامير"]};
  document.title=(titles[page]||titles["index.html"])[["fa","en","ar"].indexOf(lang)];
+ const descriptions={"index.html":["سپاهان فلز پامیر؛ تولیدکننده لولای درب","Sepahan Felez Pamir manufactures door hinges with a focus on quality and dependable performance.","سباهان فلز بامير متخصصة في تصنيع مفصلات الأبواب بجودة وأداء موثوق."],"products.html":["محصولات لولای درب سپاهان فلز پامیر","Door hinge products by Sepahan Felez Pamir.","منتجات مفصلات الأبواب من سباهان فلز بامير."],"gallery.html":["گالری تصاویر لولای درب سپاهان فلز پامیر","Product gallery of Sepahan Felez Pamir door hinges.","معرض صور مفصلات الأبواب من سباهان فلز بامير."],"about.html":["درباره سپاهان فلز پامیر، تولیدکننده لولای درب","About Sepahan Felez Pamir, a door hinge manufacturer.","عن سباهان فلز بامير، شركة تصنيع مفصلات الأبواب."],"contact.html":["تماس با سپاهان فلز پامیر برای اطلاعات و سفارش لولای درب","Contact Sepahan Felez Pamir for door hinge enquiries.","تواصلوا مع سباهان فلز بامير للاستفسار عن مفصلات الأبواب."]};
+ const metaDescription=document.querySelector('meta[name="description"]');if(metaDescription)metaDescription.content=(descriptions[page]||descriptions["index.html"])[["fa","en","ar"].indexOf(lang)];
  document.body.classList.toggle("lang-en",lang==="en");document.body.classList.toggle("lang-ar",lang==="ar");
  document.querySelectorAll(".language-current").forEach(el=>el.textContent=lang.toUpperCase());
  document.querySelectorAll(".language-menu button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===lang));
