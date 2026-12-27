@@ -96,6 +96,28 @@ function openPicker(force=false){if(!force&&localStorage.getItem("sfp-language")
 document.querySelectorAll(".brand-mark").forEach(el=>el.innerHTML='<svg viewBox="0 0 64 64" aria-label="SP logo"><path d="M8 9h48v46H8z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 9h16v46H8z" fill="#1769aa"/><path d="M40 9h16v46H40z" fill="#d93642"/><path d="M24 9h16v46H24z" fill="#fff"/><path d="M16 43c8-20 23-22 32-8M16 21c7 12 20 17 32 8" fill="none" stroke="#111820" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#d93642"/></svg>');
 document.querySelectorAll(".menu-toggle").forEach(button=>button.addEventListener("click",()=>document.querySelector(".nav")?.classList.toggle("open")));
 const header=document.querySelector(".site-header");if(header){const controls=document.createElement("div");controls.className="language-controls";controls.innerHTML='<button class="language-current" aria-label="Change language">FA</button><div class="language-menu"><button data-lang="fa">فارسی / دری</button><button data-lang="en">English</button><button data-lang="ar">العربية</button></div>';header.appendChild(controls);controls.querySelector(".language-current").addEventListener("click",()=>controls.classList.toggle("show-languages"));controls.querySelectorAll(".language-menu button").forEach(b=>b.addEventListener("click",()=>{setLanguage(b.dataset.lang);controls.classList.remove("show-languages");}));}
-document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const msg=form.querySelector(".form-message");if(msg)msg.textContent="از پیام شما سپاسگزاریم. برای ارسال واقعی فرم، اتصال به ایمیل یا سامانه پیام‌رسان لازم است.";}));
+
+/* Dark theme is the first-visit default; the selected theme is remembered. */
+const root=document.documentElement;
+function applyTheme(theme){
+ const next=theme==="light"?"light":"dark";
+ root.dataset.theme=next;
+ try{localStorage.setItem("sfp-theme",next)}catch(e){}
+ document.querySelectorAll(".theme-toggle").forEach(b=>{
+  b.textContent=next==="dark"?"☀":"☾";
+  b.setAttribute("aria-label",next==="dark"?"Switch to light theme":"Switch to dark theme");
+  b.setAttribute("title",next==="dark"?"تم روز":"تم شب");
+ });
+}
+let initialTheme="dark";
+try{initialTheme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}
+if(header){
+ const themeButton=document.createElement("button");
+ themeButton.className="theme-toggle";themeButton.type="button";
+ themeButton.addEventListener("click",()=>applyTheme(root.dataset.theme==="dark"?"light":"dark"));
+ header.appendChild(themeButton);
+}
+applyTheme(initialTheme);
+\ndocument.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const msg=form.querySelector(".form-message");if(msg)msg.textContent="از پیام شما سپاسگزاریم. برای ارسال واقعی فرم، اتصال به ایمیل یا سامانه پیام‌رسان لازم است.";}));
 const saved=localStorage.getItem("sfp-language");if(saved)setLanguage(saved);openPicker();
 })();
