@@ -145,3 +145,74 @@ body.lang-en{font-family:Inter,"Vazirmatn",sans-serif}body.lang-ar{font-family:"
 /* Make the company's actual submitted hinge photograph the hero focal point. */
 .hero{background-image:linear-gradient(90deg,rgba(6,19,33,.98),rgba(7,23,39,.84) 45%,rgba(8,26,42,.12)),url("hinge-cylindrical-12.svg");background-size:cover,min(54vw,650px);background-position:center,left 7% center;background-repeat:no-repeat}
 @media(max-width:800px){.hero{background-image:linear-gradient(90deg,rgba(6,19,33,.94),rgba(7,23,39,.72)),url("hinge-cylindrical-12.svg");background-size:cover, min(88vw,430px);background-position:center,center 94%;padding-bottom:210px}}
+
+
+/* Final visual and multilingual polish */
+:root{
+ --accent:#55b6ee;--accent-strong:#2388c8;--red:#e45c68;
+ --bg:#081522;--surface:#102438;--surface2:#17334b;--text:#edf5fb;
+ --muted:#a9bdcc;--line:#29465e;--shadow:0 18px 55px rgba(0,0,0,.28);
+ color-scheme:dark;
+}
+:root[data-theme="light"]{
+ --bg:#f2f6fa;--surface:#fff;--surface2:#e8f0f7;--text:#172c40;
+ --muted:#5e7181;--line:#d6e1ea;--shadow:0 18px 45px rgba(25,55,80,.10);
+ color-scheme:light;
+}
+html{scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font-family:"Vazirmatn","Noto Sans Arabic",sans-serif;transition:background .25s,color .25s}
+body.lang-en{font-family:"Inter","Vazirmatn",sans-serif}
+body.lang-ar{font-family:"Noto Sans Arabic","Vazirmatn",sans-serif;line-height:2}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #65c5ff;outline-offset:3px}
+.site-header{background:rgba(6,18,30,.94);border-bottom:1px solid rgba(135,184,218,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+:root[data-theme="light"] .site-header{background:rgba(255,255,255,.92)}
+.nav{flex-wrap:wrap}
+.nav a{white-space:nowrap}
+.hero{background-image:linear-gradient(90deg,rgba(5,17,29,.97),rgba(7,24,40,.82) 52%,rgba(7,24,40,.20)),url("hinge-cylindrical-12.svg");background-position:center,left 6% center;background-size:cover,min(52vw,620px);background-repeat:no-repeat}
+.page-hero{background-image:linear-gradient(100deg,rgba(5,17,29,.94),rgba(7,24,40,.78)),url("hinge-cylindrical-12.svg");background-size:cover, min(48vw,560px);background-position:center,left 7% center;background-repeat:no-repeat}
+:root[data-theme="light"] .hero,:root[data-theme="light"] .page-hero{filter:none}
+.product-photo,.feature-image,.product-feature-image,.gallery-grid img{background-color:#f5f8fb}
+.product-card,.contact-box,.gallery-grid figure{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.product-card:hover,.gallery-grid figure:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.language-glass{font-family:"Vazirmatn","Inter","Noto Sans Arabic",sans-serif}
+.language-glass h2{line-height:1.7}
+.language-sub{line-height:2.1}
+.language-options button{font-family:inherit;font-size:14px;min-height:62px}
+.language-continue{font-family:inherit;font-size:14px;line-height:1.8}
+.language-options button span{unicode-bidi:plaintext}
+.language-options button b{flex:0 0 38px}
+.language-current,.theme-toggle{min-width:44px;min-height:44px}
+.theme-toggle{margin-inline-start:8px}
+.contact-form input,.contact-form textarea{width:100%;min-height:48px;padding:10px 13px}
+.contact-form textarea{min-height:120px}
+.contact-form label{display:block;margin-top:12px}
+.contact-form .btn{cursor:pointer}
+.contact-form .notice{line-height:1.9}
+.footer{color:#dbe8f2}
+.footer-bottom{gap:12px;flex-wrap:wrap}
+[dir="rtl"] .hero-content,[dir="rtl"] .feature-copy,[dir="rtl"] .intro-copy{text-align:right}
+[dir="ltr"] .hero-content,[dir="ltr"] .feature-copy,[dir="ltr"] .intro-copy{text-align:left}
+[dir="ltr"] .eyebrow:before{margin-inline-end:10px;margin-inline-start:0}
+[dir="rtl"] input,[dir="rtl"] textarea{direction:rtl;text-align:right}
+[dir="ltr"] input,[dir="ltr"] textarea{direction:ltr;text-align:left}
+@media(max-width:900px){
+ .site-header{padding-inline:4%;gap:8px}
+ .nav{gap:12px}
+ .language-controls{margin-inline-start:auto}
+}
+@media(max-width:800px){
+ .site-header{padding-inline:4%;gap:7px}
+ .nav{padding:18px 5%;gap:16px}
+ .hero{background-image:linear-gradient(180deg,rgba(5,17,29,.96),rgba(7,24,40,.78)),url("hinge-cylindrical-12.svg");background-size:cover,min(90vw,420px);background-position:center,center 96%;padding-bottom:220px}
+ .page-hero{background-image:linear-gradient(180deg,rgba(5,17,29,.94),rgba(7,24,40,.8)),url("hinge-cylindrical-12.svg");background-size:cover,min(75vw,360px);background-position:center,center 95%}
+ .language-controls{display:flex;gap:6px}
+ .theme-toggle{margin-inline-start:0}
+}
+@media(max-width:480px){
+ .language-glass{padding:25px 18px}
+ .language-options{gap:8px;margin:20px 0 15px}
+ .language-options button{padding:10px 12px}
+ .footer-bottom{display:flex;flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
