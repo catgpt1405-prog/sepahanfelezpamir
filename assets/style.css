@@ -233,3 +233,26 @@ body.lang-en :is(input,textarea,button,select),body.lang-ar :is(input,textarea,b
 
 /* Product cards must show the company's supplied product image, not stock photography. */
 .photo-hinge{background-image:url('hinge-cylindrical-12.svg')!important;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#eef2f5}
+
+/* Corporate finish: restrained palette, consistent surfaces, readable forms */
+:root{--accent:#65b5e8;--accent-strong:#287fb7;--red:#c94c58;--bg:#0b1724;--surface:#12263a;--surface2:#1a344b;--text:#eef4f8;--muted:#a9b9c7;--line:#2b4358;--shadow:0 18px 48px rgba(0,0,0,.24)}
+:root[data-theme="light"]{--bg:#f4f7fa;--surface:#fff;--surface2:#eaf0f5;--text:#172b3c;--muted:#5e7080;--line:#d8e1e9;--shadow:0 14px 40px rgba(17,42,63,.10)}
+body{font-family:"Vazirmatn",sans-serif;font-size:15px;letter-spacing:0}
+body.lang-en{font-family:"Inter",Arial,sans-serif}
+body.lang-ar{font-family:"Noto Sans Arabic","Vazirmatn",sans-serif}
+h1,h2,h3{letter-spacing:-.025em}
+.hero,.page-hero{background-color:#0b1724}
+.site-header{box-shadow:0 8px 26px rgba(0,0,0,.10)}
+.contact-box,.product-card,.gallery-grid figure{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.contact-form input,.contact-form textarea{border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit}
+.contact-form label{font-weight:600;color:var(--text)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted)}
+.contact-form button{min-height:48px}
+.contact-form [name="countryCode"],.contact-form [name="phone"]{direction:ltr;text-align:left;unicode-bidi:plaintext}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.trust-note{border-inline-start:3px solid var(--accent);padding:12px 16px;background:var(--surface2);border-radius:10px;color:var(--muted)}
+.admin-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#193b56 0,transparent 38%),var(--bg);color:var(--text)}
+.admin-gate-card{width:min(100%,680px);padding:clamp(24px,5vw,48px);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.admin-gate-card h1{font-size:clamp(26px,4vw,40px);margin:12px 0}
+.admin-gate-card p{color:var(--muted)}
+.admin-gate-card a{color:var(--accent)}
