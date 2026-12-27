@@ -179,6 +179,11 @@ ar:{
 "تصویر محصول ارائه‌شده از سوی مجموعه؛ لولاهای استوانه‌ای با بدنه فلزی و پرداخت نقره‌ای. این تصویر، مجموعه‌ای ۱۲ عددی را نشان می‌دهد.":"صورة المنتج الأصلية التي قدمتها الشركة، وتعرض مجموعة من 12 مفصلة باب معدنية أسطوانية."
 }};
 Object.keys(finalCopy).forEach(l=>Object.assign(translations[l],finalCopy[l]));
+const uiTranslations={
+en:{"باز کردن منو":"Open menu","Change language":"Change language","Switch to light mode":"Switch to light mode","Switch to dark mode":"Switch to dark mode"},
+ar:{"باز کردن منو":"فتح القائمة","Change language":"تغيير اللغة","Switch to light mode":"التبديل إلى الوضع الفاتح","Switch to dark mode":"التبديل إلى الوضع الداكن"}
+};
+Object.keys(uiTranslations).forEach(l=>Object.assign(translations[l],uiTranslations[l]));
 const labels={fa:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"},en:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"},ar:{title:"انتخاب زبان / Choose your language / اختر لغتك",sub:"فارسی / دری: زبان دلخواه را انتخاب کنید · English: Select your preferred language · العربية: اختر لغة الموقع المفضلة",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت / Enter website / دخول الموقع"}};
 function setLanguage(lang){
  if(!["fa","en","ar"].includes(lang))lang="fa";
@@ -221,7 +226,7 @@ if(header){
  controls.querySelectorAll(".language-menu button").forEach(b=>b.addEventListener("click",()=>{setLanguage(b.dataset.lang);controls.classList.remove("show-languages")}));
  const theme=document.createElement("button");theme.className="theme-toggle";theme.type="button";theme.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));header.appendChild(theme);
 }
-function applyTheme(t){const v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("sfp-theme",v)}catch(e){}document.querySelectorAll(".theme-toggle").forEach(b=>{b.textContent=v==="dark"?"☀":"☾";b.title=v==="dark"?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)})}
+function applyTheme(t){const v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("sfp-theme",v)}catch(e){}let lang="fa";try{lang=localStorage.getItem("sfp-language")||"fa"}catch(e){}const names={fa:{light:"تغییر به حالت روز",dark:"تغییر به حالت شب"},en:{light:"Switch to light mode",dark:"Switch to dark mode"},ar:{light:"التبديل إلى الوضع الفاتح",dark:"التبديل إلى الوضع الداكن"}};document.querySelectorAll(".theme-toggle").forEach(b=>{b.textContent=v==="dark"?"☀":"☾";b.title=v==="dark"?names[lang].light:names[lang].dark;b.setAttribute("aria-label",b.title)})}
 let theme="dark";try{theme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}applyTheme(theme);
 document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(d.get("subject")||"Website enquiry - Sepahan Felez Pamir");const body=encodeURIComponent("Name: "+d.get("name")+"\nPhone: "+d.get("phone")+"\n\n"+d.get("message"));location.href="mailto:faridmasumi@yahoo.com?subject="+subject+"&body="+body;}));
 let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);openPicker();
