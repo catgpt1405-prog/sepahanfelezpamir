@@ -156,14 +156,14 @@ function setLanguage(lang){
  document.querySelectorAll(".language-menu button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===lang));
 }
 function openPicker(force=false){
- let saved="";try{saved=localStorage.getItem("sfp-language")||""}catch(e){}
- if(saved&&!force)return;
+ let seen="";try{seen=sessionStorage.getItem("sfp-picker-seen")||""}catch(e){}
+ if(seen&&!force)return;
  const overlay=document.createElement("div");overlay.className="language-overlay";
  overlay.innerHTML='<section class="language-glass" role="dialog" aria-modal="true" aria-labelledby="language-title"><div class="glass-logo"><span>SP</span></div><p class="language-kicker">SEPAHAN FELEZ PAMIR · GLOBAL</p><h2 id="language-title"></h2><p class="language-sub"></p><div class="language-options"><button type="button" data-lang="fa"><b>فا</b><span>فارسی / دری</span><i>←</i></button><button type="button" data-lang="en"><b>EN</b><span>English</span><i>→</i></button><button type="button" data-lang="ar"><b>عر</b><span>العربية</span><i>←</i></button></div><button class="language-continue" type="button" disabled></button><small class="language-foot">PRECISION · QUALITY · TRUST</small></section>';
  document.body.appendChild(overlay);let chosen="";
  function render(){const t=labels[chosen||"fa"];overlay.querySelector("#language-title").textContent=t.title;overlay.querySelector(".language-sub").textContent=t.sub;overlay.querySelector(".language-continue").textContent=t.continue;overlay.querySelector(".language-continue").disabled=!chosen;overlay.querySelectorAll(".language-options button").forEach(b=>b.classList.toggle("selected",b.dataset.lang===chosen));}
  overlay.querySelectorAll(".language-options button").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.lang;render()}));
- overlay.querySelector(".language-continue").addEventListener("click",()=>{setLanguage(chosen);overlay.remove()});render();
+ overlay.querySelector(".language-continue").addEventListener("click",()=>{setLanguage(chosen);try{sessionStorage.setItem("sfp-picker-seen","1")}catch(e){}overlay.remove()});render();
 }
 document.querySelectorAll(".brand-mark").forEach(el=>el.innerHTML='<svg viewBox="0 0 64 64" aria-label="SP"><rect x="2" y="2" width="60" height="60" rx="14" fill="#102b43" stroke="#6bb8ef" stroke-width="2"/><path d="M13 18h38M13 32h38M13 46h38" stroke="#fff" stroke-opacity=".22"/><text x="32" y="41" text-anchor="middle" font-family="Arial" font-size="24" font-weight="800" fill="#fff">SP</text><path d="M45 10h8v8" fill="none" stroke="#d93642" stroke-width="3"/></svg>');
 document.querySelectorAll(".menu-toggle").forEach(b=>b.addEventListener("click",()=>document.querySelector(".nav")?.classList.toggle("open")));
