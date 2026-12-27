@@ -178,7 +178,41 @@ ar:{
 "لولای درب تولید سپاهان فلز پامیر":"مفصلات أبواب من سباهان فلز بامير",
 "تصویر محصول ارائه‌شده از سوی مجموعه؛ لولاهای استوانه‌ای با بدنه فلزی و پرداخت نقره‌ای. این تصویر، مجموعه‌ای ۱۲ عددی را نشان می‌دهد.":"صورة المنتج الأصلية التي قدمتها الشركة، وتعرض مجموعة من 12 مفصلة باب معدنية أسطوانية."
 }};
+
 Object.keys(finalCopy).forEach(l=>Object.assign(translations[l],finalCopy[l]));
+Object.assign(translations.en,{
+"تولید تخصصی یراق‌آلات فلزی":"Specialist Door Hinge Manufacturing",
+"اتصالات شیشه‌ای":"Glass fittings",
+"یراق‌آلات فلزی":"Metal hardware",
+"راهکارهایی برای هر اتصال":"Door hinge products",
+"به دنبال یراق‌آلات مطمئن هستید؟":"Looking for dependable door hinges?",
+"تولید و عرضه لولا و اتصالات شیشه‌ای":"Door hinge manufacturing",
+"سباهان فلز پامیر":"Sepahan Felez Pamir",
+"کد کشور":"Country calling code",
+"شماره تماس":"Phone number",
+"شماره را بدون کد کشور وارد کنید؛ اگر شماره کامل بین‌المللی دارید، همان را وارد کنید.":"Enter your number without the country code, or paste the full international number.",
+"کد کشور را با + وارد کنید؛ مانند +98 یا +49":"Enter a country calling code with +, such as +98 or +49.",
+"برای دریافت اطلاعات محصول، استعلام قیمت و همکاری بین‌المللی با ما تماس بگیرید. لطفاً شماره تماس را همراه با کد کشور وارد کنید.":"Contact us for product information, quotations and international business enquiries. Include your country calling code.",
+"این فرم پیام را مستقیماً ارسال نمی‌کند؛ پس از ثبت، برنامهٔ ایمیل شما با متن آماده باز می‌شود و باید ایمیل را خودتان ارسال کنید.":"This form opens a pre-filled email in your mail app. You must review and send it yourself.",
+"مشاهدهٔ پروفایل شرکت در سامانه شهرک صنعتی":"View company listing on the industrial portal"
+});
+Object.assign(translations.ar,{
+"تولید تخصصی یراق‌آلات فلزی":"تصنيع متخصص لمفصلات الأبواب",
+"اتصالات شیشه‌ای":"وصلات الزجاج",
+"یراق‌آلات فلزی":"مستلزمات معدنية",
+"راهکارهایی برای هر اتصال":"منتجات مفصلات الأبواب",
+"به دنبال یراق‌آلات مطمئن هستید؟":"هل تبحثون عن مفصلات أبواب موثوقة؟",
+"تولید و عرضه لولا و اتصالات شیشه‌ای":"تصنيع مفصلات الأبواب",
+"سباهان فلز پامیر":"سباهان فلز بامير",
+"کد کشور":"رمز الاتصال الدولي",
+"شماره تماس":"رقم الهاتف",
+"شماره را بدون کد کشور وارد کنید؛ اگر شماره کامل بین‌المللی دارید، همان را وارد کنید.":"أدخل الرقم دون رمز الدولة أو الصق الرقم الدولي كاملاً.",
+"کد کشور را با + وارد کنید؛ مانند +98 یا +49":"أدخل رمز الدولة مسبوقاً بعلامة + مثل ‎+98 أو ‎+49.",
+"برای دریافت اطلاعات محصول، استعلام قیمت و همکاری بین‌المللی با ما تماس بگیرید. لطفاً شماره تماس را همراه با کد کشور وارد کنید.":"اتصلوا بنا لمعلومات المنتجات والأسعار والتعاون الدولي. يرجى إدخال رمز الدولة مع رقم الهاتف.",
+"این فرم پیام را مستقیماً ارسال نمی‌کند؛ پس از ثبت، برنامهٔ ایمیل شما با متن آماده باز می‌شود و باید ایمیل را خودتان ارسال کنید.":"يفتح هذا النموذج رسالة بريد إلكتروني جاهزة؛ يرجى مراجعتها وإرسالها بنفسك.",
+"مشاهدهٔ پروفایل شرکت در سامانه شهرک صنعتی":"عرض ملف الشركة في بوابة المنطقة الصناعية"
+});
+
 Object.assign(translations.en,{"برای دریافت اطلاعات محصول، استعلام قیمت و همکاری بین‌المللی با ما تماس بگیرید. لطفاً شماره تماس را همراه با کد کشور وارد کنید.":"Contact us for product information, quotations and international business enquiries. Enter your phone number with its country calling code.","کد کشور":"Country calling code","شماره تماس":"Phone number","شماره را بدون کد کشور وارد کنید؛ اگر شماره کامل بین‌المللی دارید، همان را وارد کنید.":"Enter your number without the country code, or enter the full international number.","این فرم پیام را مستقیماً ارسال نمی‌کند؛ پس از ثبت، برنامهٔ ایمیل شما با متن آماده باز می‌شود و باید ایمیل را خودتان ارسال کنید.":"This form does not send messages directly. It opens a pre-filled email in your mail app; you must send it yourself."});
 Object.assign(translations.ar,{"برای دریافت اطلاعات محصول، استعلام قیمت و همکاری بین‌المللی با ما تماس بگیرید. لطفاً شماره تماس را همراه با کد کشور وارد کنید.":"اتصلوا بنا للحصول على معلومات المنتج والأسعار وفرص التعاون الدولي. يرجى إدخال رقم الهاتف مع رمز الدولة.","کد کشور":"رمز الاتصال الدولي","شماره تماس":"رقم الهاتف","شماره را بدون کد کشور وارد کنید؛ اگر شماره کامل بین‌المللی دارید، همان را وارد کنید.":"أدخل الرقم دون رمز الدولة، أو أدخل الرقم الدولي كاملاً.","این فرم پیام را مستقیماً ارسال نمی‌کند؛ پس از ثبت، برنامهٔ ایمیل شما با متن آماده باز می‌شود و باید ایمیل را خودتان ارسال کنید.":"هذا النموذج لا يرسل الرسائل مباشرةً؛ بل يفتح رسالة بريد إلكتروني جاهزة ويجب عليك إرسالها بنفسك."});
 const uiTranslations={
@@ -232,5 +266,17 @@ function applyTheme(t){const v=t==="light"?"light":"dark";document.documentEleme
 let theme="dark";try{theme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}applyTheme(theme);
 document.querySelectorAll(".contact-form [name=countryCode],.contact-form [name=phone]").forEach(el=>el.addEventListener("input",()=>el.setCustomValidity("")));
 document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const digits=s=>String(s||"").replace(/[۰-۹٠-٩]/g,ch=>"۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch)>=0?String("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch)%10):ch).replace(/\D/g,"");let raw=String(d.get("phone")||"").trim();let cc=String(d.get("countryCode")||"+98").trim();let international=raw.startsWith("+")||raw.startsWith("00");let number=digits(raw);let code=digits(cc);if(raw.startsWith("00"))number=number.replace(/^00/,"");if(!international){if(!/^\+[0-9]{1,4}$/.test(cc)){form.querySelector('[name="countryCode"]').setCustomValidity("Enter a valid country calling code, e.g. +98 or +49.");form.querySelector('[name="countryCode"]').reportValidity();return;}number=number.replace(/^0+/,"");number=code+number;}if(number.length<7||number.length>15){form.querySelector('[name="phone"]').setCustomValidity("Enter a valid international phone number.");form.querySelector('[name="phone"]').reportValidity();return;}form.querySelector('[name="countryCode"]').setCustomValidity("");form.querySelector('[name="phone"]').setCustomValidity("");const phone="+"+number;const subject=encodeURIComponent(d.get("subject")||"Website enquiry - Sepahan Felez Pamir");const body=encodeURIComponent("Name: "+d.get("name")+"\nPhone: "+phone+"\n\n"+d.get("message"));location.href="mailto:faridmasumi@yahoo.com?subject="+subject+"&body="+body;}));
+
+/* Hidden admin route shortcut. It reveals only the protected access page; no client-side password is trusted. */
+let adminSequence="";
+document.addEventListener("keydown",event=>{
+ if(event.ctrlKey||event.metaKey||event.altKey)return;
+ const active=document.activeElement;
+ if(active&&(/INPUT|TEXTAREA|SELECT/.test(active.tagName)||active.isContentEditable))return;
+ if(event.key.length!==1)return;
+ adminSequence=(adminSequence+event.key.toLowerCase()).slice(-5);
+ if(adminSequence==="admin"){adminSequence="";location.href="admin.html";}
+});
+
 let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);openPicker();
 })();
