@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+
+Sitemap: https://catgpt1405-prog.github.io/sepahanfelezpamir/sitemap.xml
