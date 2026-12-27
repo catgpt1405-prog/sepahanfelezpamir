@@ -270,7 +270,7 @@ document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("
 /* Hidden admin route shortcut. It reveals only the protected access page; no client-side password is trusted. */
 let adminSequence="";
 document.addEventListener("keydown",event=>{
- if(event.ctrlKey||event.metaKey||event.altKey)return;
+ if(event.ctrlKey||event.metaKey||event.altKey||location.pathname.endsWith("admin.html"))return;
  const active=document.activeElement;
  if(active&&(/INPUT|TEXTAREA|SELECT/.test(active.tagName)||active.isContentEditable))return;
  if(event.key.length!==1)return;
