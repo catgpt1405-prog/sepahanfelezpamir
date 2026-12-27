@@ -102,3 +102,42 @@ body.lang-ar{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
 @media(max-width:800px){.site-header{height:72px;gap:8px}.nav{top:72px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav a{color:var(--text)}.brand-mark{width:44px;height:44px}.brand b{font-size:12px}.language-controls{margin-inline-start:auto}.theme-toggle{min-width:38px;padding:7px}.hero{min-height:570px}.section{padding-block:66px}}
 @media(max-width:480px){.hero h1{font-size:clamp(38px,12vw,54px)}.page-hero h1{font-size:34px}.product-feature{grid-template-columns:1fr}.catalog-extra{grid-template-columns:1fr}.catalog-extra article{grid-template-columns:120px 1fr}.language-glass{padding:27px 20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Refined international design system */
+:root{--bg:#081522;--surface:#102438;--surface2:#17334b;--text:#f2f6fa;--muted:#a9bac9;--line:#ffffff1c;--accent:#4ba4e6;--red:#df4653;--shadow:0 24px 70px #0005;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f6fa;--surface:#fff;--surface2:#e8eff6;--text:#172c40;--muted:#607487;--line:#17334b20;--accent:#1769aa;--shadow:0 20px 55px #18365012;color-scheme:light}
+body{background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;transition:background .25s,color .25s}
+body.lang-en{font-family:Inter,"Vazirmatn",sans-serif}body.lang-ar{font-family:"Noto Sans Arabic","Vazirmatn",sans-serif}
+.site-header{position:sticky;top:0;height:78px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px #0002}
+.brand b,.section h2,.content-section h2,.content-section h3{color:var(--text)}.brand small{color:var(--muted)}
+.nav{color:var(--muted);gap:clamp(12px,2vw,28px)}.nav a:hover,.nav a.active{color:var(--accent)}.nav-cta{border:1px solid var(--accent);border-radius:8px}
+.hero{min-height:690px;background-image:linear-gradient(90deg,#061321ed,#071727b8,#081a2a4a),url("https://cdn.sanity.io/images/cti1b1nb/production/371d40ae1491f450fa5be2a93ea1b85d3aaee45b-1229x815.png?auto=format&fit=max&q=75&w=1280");background-position:center;background-size:cover}
+.hero-content{max-width:680px}.hero h1{font-size:clamp(42px,6vw,78px);line-height:1.45;letter-spacing:-1.5px}.hero p{font-size:16px;line-height:2.2;color:#d9e5ef}
+.eyebrow{color:var(--accent);letter-spacing:1px}.eyebrow:before{background:var(--red)}
+.btn{border-radius:9px;min-height:48px}.btn-gold{background:linear-gradient(135deg,#2687c8,#1769aa);color:white;box-shadow:0 9px 26px #1769aa45}.btn-outline{border-color:#ffffff75}.btn-dark{background:var(--accent);color:white}
+.section{background:var(--bg)}.intro-copy p,.feature-copy p{color:var(--muted)}
+.dark-section{background:linear-gradient(140deg,#102b43,#081522);border-block:1px solid var(--line)}
+.product-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.product-photo{background-size:contain;background-repeat:no-repeat;background-color:#f7f9fb}.photo-hinge{background-image:url("hinge-cylindrical-12.svg")!important;background-size:contain!important}
+.product-info h3{color:var(--text)}.product-info span{color:var(--muted)}
+.feature-image{background-image:url("hinge-cylindrical-12.svg")!important;background-color:#f5f7fa;background-size:contain!important;background-repeat:no-repeat;border-radius:20px;box-shadow:var(--shadow)}
+.contact-strip{background:linear-gradient(120deg,#102d48,#163c5b);border-block:1px solid var(--line)}.footer{background:#06111c;border-top:1px solid var(--line)}
+.page-hero{background-image:linear-gradient(90deg,#061321e8,#071727b5),url("https://cdn.sanity.io/images/cti1b1nb/production/371d40ae1491f450fa5be2a93ea1b85d3aaee45b-1229x815.png?auto=format&fit=max&q=75&w=1280")}
+.content-section{background:var(--bg);color:var(--text)}.muted,.notice{color:var(--muted)}.contact-box,.catalog article{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.contact-form input,.contact-form textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit}.contact-form label{color:var(--muted)}
+.product-feature-image{background:#f7f9fb;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.product-feature-image img{width:100%;height:auto;max-height:560px;object-fit:contain}
+.gallery-grid figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.gallery-grid img{object-fit:contain;background:#f7f9fb;padding:12px;height:auto;max-height:480px}
+.language-controls{margin-inline-start:10px;position:relative}.language-current,.theme-toggle{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;font:600 12px inherit;min-width:42px}
+.theme-toggle{font-size:18px}.language-menu{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+.language-menu button{color:var(--text);font:inherit}.language-menu button:hover,.language-menu button.selected{background:var(--surface2);color:var(--accent)}
+.language-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:linear-gradient(130deg,#061321dc,#081c2cbb),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center/cover;backdrop-filter:blur(12px)}
+.language-glass{width:min(100%,500px);padding:38px;text-align:center;color:#fff;background:linear-gradient(145deg,#ffffff30,#ffffff0d);border:1px solid #ffffff55;border-radius:26px;box-shadow:0 35px 100px #0009;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.glass-logo{width:66px;height:66px;margin:0 auto 15px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:18px;background:linear-gradient(135deg,#1769aa,#102b43);font:bold 23px Inter,sans-serif;box-shadow:0 12px 35px #0004}
+.language-kicker{font:600 10px Inter,sans-serif;letter-spacing:2px;color:#b9ddf6}.language-glass h2{font-size:clamp(24px,5vw,32px);margin:8px 0}.language-sub{color:#d5e4ef;font-size:13px}
+.language-options{display:grid;gap:10px;margin:25px 0 18px}.language-options button{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff13;color:#fff;text-align:start;font:600 14px inherit;cursor:pointer;transition:.2s}
+.language-options button b{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#ffffff20;font-size:13px}.language-options button i{margin-inline-start:auto;font-style:normal}.language-options button.selected,.language-options button:hover{border-color:#8acbff;background:#ffffff27;transform:translateY(-1px)}
+.language-continue{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(120deg,#268bd0,#1769aa);color:#fff;font:700 14px inherit;cursor:pointer}.language-continue:disabled{opacity:.42;cursor:not-allowed}.language-foot{display:block;margin-top:20px;color:#a8c8df;font:10px Inter,sans-serif;letter-spacing:2px}
+:root[data-theme=light] .site-header{background:#ffffffed}:root[data-theme=light] .footer{background:#e8eef5;color:#172c40}:root[data-theme=light] .footer .brand b{color:#172c40}:root[data-theme=light] .dark-section{background:linear-gradient(140deg,#173b58,#102b43)}:root[data-theme=light] .product-card{background:#fff}
+@media(max-width:800px){.site-header{height:72px;padding-inline:5%;gap:8px}.nav{top:72px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav a{color:var(--text)}.brand b{font-size:12px}.brand-mark{width:44px;height:44px}.language-controls{margin-inline-start:auto}.hero{min-height:580px}.hero-content{max-width:100%}.section{padding-block:65px}}
+@media(max-width:480px){.language-glass{padding:27px 20px}.hero h1{font-size:clamp(38px,11vw,54px)}.page-hero h1{font-size:36px}.product-feature{grid-template-columns:1fr}}
