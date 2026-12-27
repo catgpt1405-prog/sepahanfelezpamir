@@ -136,7 +136,23 @@ ar:{
 "این فرم در نسخه نمایشی است و هنوز به ایمیل یا سامانه دریافت پیام متصل نشده است.":"يفتح النموذج رسالة بريد إلكتروني جاهزة في تطبيق البريد لديك، ولا يرسلها تلقائياً."
 }};
 Object.keys(extra).forEach(l=>Object.assign(translations[l],extra[l]));
-const labels={fa:{title:"به سپاهان فلز پامیر خوش آمدید",sub:"برای ورود به وب‌سایت، زبان خود را انتخاب کنید",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت"},en:{title:"Welcome to Sepahan Felez Pamir",sub:"Choose your language to explore our company",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"Enter website"},ar:{title:"مرحباً بكم في سباهان فلز بامير",sub:"اختر لغتك لاستكشاف شركتنا",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"دخول الموقع"}};
+const finishingTranslations={
+en:{
+"مشاهده جزئیات ←":"View details →","به دنبال لولای درب باکیفیت هستید؟":"Looking for quality door hinges?","با ما در ارتباط باشید ←":"Get in touch →",
+"لولای درب تولید سپاهان فلز پامیر":"Door hinges by Sepahan Felez Pamir","این تصویر واقعی محصول تولیدی سپاهان فلز پامیر است؛ لولای درب با ساختار استوانه‌ای و پرداخت فلزی نقره‌ای.":"This is an authentic product image supplied by the company, showing cylindrical door hinges with a silver metal finish.",
+"نمایش محصول: مجموعه ۱۲ عددی":"Product shown: Set of 12 pieces","درباره سپاهان فلز پامیر":"About Sepahan Felez Pamir","ارتباط با مجموعه":"Contact the company","مشاهده محصولات ←":"Explore products →","© تمامی حقوق محفوظ است.":"© All rights reserved.",
+"با ثبت فرم، برنامه ایمیل شما با متن آماده باز می‌شود؛ برای ارسال، پیام را از طریق ایمیل خودتان بفرستید.":"Submitting this form opens a pre-filled email in your mail app. You must send the email yourself.",
+"گالری لولای درب":"Door hinge gallery","تصویر محصول تولیدی سپاهان فلز پامیر؛ لولای درب":"Sepahan Felez Pamir door hinge product","مجموعه ۱۲ عددی در تصویر ارسالی":"Set of 12 pieces in the supplied photograph","تصویر اصلی این صفحه از محصول واقعی ارسالی شرکت است. تصاویر محیط نصب و سایر مدل‌ها پس از دریافت عکس‌های تأییدشده کارخانه افزوده خواهند شد.":"This page uses the authentic product photograph supplied by the company. Installation and other model photos can be added when verified company images are available."
+},
+ar:{
+"مشاهده جزئیات ←":"عرض التفاصيل ←","به دنبال لولای درب باکیفیت هستید؟":"هل تبحثون عن مفصلات أبواب عالية الجودة؟","با ما در ارتباط باشید ←":"تواصلوا معنا ←",
+"لولای درب تولید سپاهان فلز پامیر":"مفصلات أبواب من إنتاج سباهان فلز بامير","این تصویر واقعی محصول تولیدی سپاهان فلز پامیر است؛ لولای درب با ساختار استوانه‌ای و پرداخت فلزی نقره‌ای.":"هذه صورة حقيقية للمنتج الذي قدمته الشركة، وتُظهر مفصلات أبواب أسطوانية بتشطيب معدني فضي.",
+"نمایش محصول: مجموعه ۱۲ عددی":"المنتج المعروض: مجموعة من 12 قطعة","درباره سپاهان فلز پامیر":"عن سباهان فلز بامير","ارتباط با مجموعه":"تواصل مع الشركة","مشاهده محصولات ←":"استكشف المنتجات ←","© تمامی حقوق محفوظ است.":"© جميع الحقوق محفوظة.",
+"با ثبت فرم، برنامه ایمیل شما با متن آماده باز می‌شود؛ برای ارسال، پیام را از طریق ایمیل خودتان بفرستید.":"عند إرسال النموذج، سيتم فتح رسالة بريد إلكتروني جاهزة في تطبيق البريد لديك. يجب عليك إرسالها بنفسك.",
+"گالری لولای درب":"معرض مفصلات الأبواب","تصویر محصول تولیدی سپاهان فلز پامیر؛ لولای درب":"صورة منتج مفصلات الأبواب من سباهان فلز بامير","مجموعه ۱۲ عددی در تصویر ارسالی":"مجموعة من 12 قطعة في الصورة المقدمة","تصویر اصلی این صفحه از محصول واقعی ارسالی شرکت است. تصاویر محیط نصب و سایر مدل‌ها پس از دریافت عکس‌های تأییدشده کارخانه افزوده خواهند شد.":"تستخدم هذه الصفحة الصورة الحقيقية للمنتج التي قدمتها الشركة. يمكن إضافة صور التركيب والموديلات الأخرى عند توفر صور معتمدة من المصنع."
+}};
+Object.keys(finishingTranslations).forEach(l=>Object.assign(translations[l],finishingTranslations[l]));
+const labels={fa:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"},en:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"},ar:{title:"انتخاب زبان | Choose your language | اختر لغتك",sub:"فارسی / دری: زبان خود را انتخاب کنید · English: Select your language · العربية: اختر لغتك",fa:"فارسی / دری",en:"English",ar:"العربية",continue:"ورود به وب‌سایت | Enter website | دخول الموقع"}};
 function setLanguage(lang){
  if(!["fa","en","ar"].includes(lang))lang="fa";
  try{localStorage.setItem("sfp-language",lang)}catch(e){}
@@ -145,9 +161,9 @@ function setLanguage(lang){
  const dict=translations[lang]||{};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{const raw=n.nodeValue;const key=raw.trim();if(!key)return;if(!n.__sfpOriginal)n.__sfpOriginal=raw;const original=n.__sfpOriginal.trim();if(dict[original])n.nodeValue=n.__sfpOriginal.replace(original,dict[original]);});
+ nodes.forEach(n=>{const raw=n.nodeValue;const key=raw.trim();if(!key)return;if(!n.__sfpOriginal)n.__sfpOriginal=raw;const original=n.__sfpOriginal.trim();n.nodeValue=dict[original]?n.__sfpOriginal.replace(original,dict[original]):n.__sfpOriginal;});
  document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.origPlaceholder)el.dataset.origPlaceholder=el.placeholder;el.placeholder=dict[el.dataset.origPlaceholder]||el.dataset.origPlaceholder;});
- document.querySelectorAll("img[alt]").forEach(el=>{if(!el.dataset.origAlt)el.dataset.origAlt=el.alt;el.alt=dict[el.dataset.origAlt]||el.dataset.origAlt;});
+ document.querySelectorAll("img[alt]").forEach(el=>{if(!el.dataset.origAlt)el.dataset.origAlt=el.alt;el.alt=dict[el.dataset.origAlt]||el.dataset.origAlt;});\n document.querySelectorAll("[aria-label],[title]").forEach(el=>{["ariaLabel","title"].forEach(k=>{const attr=k==="ariaLabel"?"aria-label":"title";const data=k==="ariaLabel"?"origAriaLabel":"origTitle";if(el.hasAttribute(attr)){if(!el.dataset[data])el.dataset[data]=el.getAttribute(attr);el.setAttribute(attr,dict[el.dataset[data]]||el.dataset[data]);}})});
  const page=location.pathname.split("/").pop()||"index.html";
  const titles={"index.html":["سپاهان فلز پامیر | تولیدکننده لولای درب","Sepahan Felez Pamir | Door Hinge Manufacturer","سباهان فلز بامير | مصنع مفصلات الأبواب"],"products.html":["محصولات | سپاهان فلز پامیر","Products | Sepahan Felez Pamir","المنتجات | سباهان فلز بامير"],"gallery.html":["گالری تصاویر | سپاهان فلز پامیر","Gallery | Sepahan Felez Pamir","معرض الصور | سباهان فلز بامير"],"about.html":["درباره ما | سپاهان فلز پامیر","About us | Sepahan Felez Pamir","من نحن | سباهان فلز بامير"],"contact.html":["تماس با ما | سپاهان فلز پامیر","Contact | Sepahan Felez Pamir","اتصل بنا | سباهان فلز بامير"]};
  document.title=(titles[page]||titles["index.html"])[["fa","en","ar"].indexOf(lang)];
