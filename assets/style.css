@@ -230,3 +230,6 @@ body.lang-en :is(input,textarea,button,select),body.lang-ar :is(input,textarea,b
 .contact-form [name="phone"]{direction:ltr;text-align:left}
 .contact-box a{overflow-wrap:anywhere}
 @media(max-width:800px){.hero{background-position:center, right 8% center;background-size:cover, min(78vw,420px) auto}.page-hero{background-position:center,right center;background-size:cover,70vw auto}}
+
+/* Product cards must show the company's supplied product image, not stock photography. */
+.photo-hinge{background-image:url('hinge-cylindrical-12.svg')!important;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#eef2f5}
