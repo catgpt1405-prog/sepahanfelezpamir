@@ -267,9 +267,19 @@ if(header){
 function applyTheme(t){const v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("sfp-theme",v)}catch(e){}let lang="fa";try{lang=localStorage.getItem("sfp-language")||"fa"}catch(e){}const names={fa:{light:"تغییر به حالت روز",dark:"تغییر به حالت شب"},en:{light:"Switch to light mode",dark:"Switch to dark mode"},ar:{light:"التبديل إلى الوضع الفاتح",dark:"التبديل إلى الوضع الداكن"}};document.querySelectorAll(".theme-toggle").forEach(b=>{b.textContent=v==="dark"?"☀":"☾";b.title=v==="dark"?names[lang].light:names[lang].dark;b.setAttribute("aria-label",b.title)})}
 let theme="dark";try{theme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}applyTheme(theme);
 document.querySelectorAll(".contact-form [name=countryCode],.contact-form [name=phone]").forEach(el=>el.addEventListener("input",()=>el.setCustomValidity("")));
-document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const digits=s=>String(s||"").replace(/[۰-۹٠-٩]/g,ch=>"۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch)>=0?String("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch)%10):ch).replace(/\D/g,"");let raw=String(d.get("phone")||"").trim();let cc=String(d.get("countryCode")||"+98").trim();let international=raw.startsWith("+")||raw.startsWith("00");let number=digits(raw);let code=digits(cc);if(raw.startsWith("00"))number=number.replace(/^00/,"");if(!international){if(!/^\+[1-9][0-9]{0,3}$/.test(cc)){form.querySelector('[name="countryCode"]').setCustomValidity("Enter a valid country calling code, e.g. +98 or +49.");form.querySelector('[name="countryCode"]').reportValidity();return;}number=number.replace(/^0+/,"");number=code+number;}if(number.length<7||number.length>15){form.querySelector('[name="phone"]').setCustomValidity("Enter a valid international phone number.");form.querySelector('[name="phone"]').reportValidity();return;}form.querySelector('[name="countryCode"]').setCustomValidity("");form.querySelector('[name="phone"]').setCustomValidity("");const phone="+"+number;const subject=encodeURIComponent(d.get("subject")||"Website enquiry - Sepahan Felez Pamir");const body=encodeURIComponent("Name: "+d.get("name")+"\nPhone: "+phone+"\n\n"+d.get("message"));location.href="mailto:faridmasumi@yahoo.com?subject="+subject+"&body="+body;}));
+document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",async e=>{
+ e.preventDefault();const d=new FormData(form);const digits=s=>String(s||"").replace(/[۰-۹٠-٩]/g,ch=>{const p="۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch);return p<0?ch:String(p%10)}).replace(/\\D/g,"");
+ let raw=String(d.get("phone")||"").trim(),cc=String(d.get("countryCode")||"+98").trim(),international=raw.startsWith("+")||raw.startsWith("00"),number=digits(raw);
+ if(raw.startsWith("00"))number=number.slice(2);
+ if(!international){if(!/^\\+[1-9][0-9]{0,3}$/.test(cc)){form.querySelector('[name="countryCode"]').setCustomValidity("کد کشور معتبر نیست؛ مانند +98 یا +49.");form.querySelector('[name="countryCode"]').reportValidity();return;}number=digits(cc)+number.replace(/^0+/,"");}
+ if(number.length<7||number.length>15){form.querySelector('[name="phone"]').setCustomValidity("شماره بین‌المللی معتبر وارد کنید.");form.querySelector('[name="phone"]').reportValidity();return;}
+ const button=form.querySelector('button[type="submit"]'),notice=form.querySelector(".form-message");button.disabled=true;button.textContent="در حال ثبت…";
+ try{const response=await fetch("https://sepahan-felez-pamir-admin.catgpt1405.workers.dev/api/contact",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:d.get("name"),phone:"+"+number,subject:d.get("subject"),message:d.get("message"),language:document.documentElement.lang||"fa"})});const result=await response.json();if(!response.ok)throw new Error(result.error||"ثبت پیام انجام نشد.");notice.textContent=result.message||"پیام شما ثبت شد.";form.reset();const country=form.querySelector('[name="countryCode"]');if(country)country.value="+98";}
+ catch(error){notice.textContent="ارسال پیام ناموفق بود. لطفاً چند دقیقه بعد دوباره تلاش کنید یا از راه‌های تماس درج‌شده استفاده کنید.";}
+ finally{button.disabled=false;button.textContent="ثبت پیام ←";}
+}));
 
-/* Hidden admin route shortcut. It reveals only the protected access page; no client-side password is trusted. */
+/* The admin keyword opens the server-authenticated Cloudflare management portal. */
 let adminSequence="";
 document.addEventListener("keydown",event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||location.pathname.endsWith("admin.html"))return;
@@ -277,7 +287,7 @@ document.addEventListener("keydown",event=>{
  if(active&&(/INPUT|TEXTAREA|SELECT/.test(active.tagName)||active.isContentEditable))return;
  if(event.key.length!==1)return;
  adminSequence=(adminSequence+event.key.toLowerCase()).slice(-5);
- if(adminSequence==="admin"){adminSequence="";location.href="admin.html";}
+ if(adminSequence==="admin"){adminSequence="";location.href="https://sepahan-felez-pamir-admin.catgpt1405.workers.dev/admin";}
 });
 
 let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);
