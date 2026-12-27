@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate JavaScript and site files
+        run: |
+          node --check assets/main.js
+          test -f index.html
+          test -f assets/hinge-cylindrical-12.svg
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
