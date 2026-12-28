@@ -26,6 +26,7 @@ jobs:
       - name: Validate JavaScript and site files
         run: |
           node --check assets/main.js
+          node --check workers/admin-worker.js
           test -f index.html
           test -f assets/hinge-cylindrical-12.svg
       - name: Configure Pages
