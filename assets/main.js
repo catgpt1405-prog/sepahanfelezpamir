@@ -290,5 +290,7 @@ document.addEventListener("keydown",event=>{
  if(adminSequence==="admin"){adminSequence="";location.href="https://sepahan-felez-pamir-admin.catgpt1405.workers.dev/admin";}
 });
 
+async function loadPublicCompanySettings(){try{const r=await fetch("https://sepahan-felez-pamir-admin.catgpt1405.workers.dev/api/public-content");if(!r.ok)return;const d=await r.json();const lang=document.documentElement.lang||"fa";for(const item of d.content||[]){const value=item["value_"+lang]||item.value_fa||"";if(!value)continue;document.querySelectorAll('[data-site-content="'+item.content_key+'"]').forEach(el=>{el.textContent=value;if(item.content_key==="company_phone")el.href="tel:"+value.replace(/[^+0-9]/g,"");if(item.content_key==="company_email")el.href="mailto:"+value;});}}catch(e){}}
+loadPublicCompanySettings();
 let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);
 })();
