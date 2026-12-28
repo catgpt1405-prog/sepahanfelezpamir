@@ -265,7 +265,7 @@ if(header){
  const theme=document.createElement("button");theme.className="theme-toggle";theme.type="button";theme.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));header.appendChild(theme);
 }
 function applyTheme(t){const v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("sfp-theme",v)}catch(e){}let lang="fa";try{lang=localStorage.getItem("sfp-language")||"fa"}catch(e){}const names={fa:{light:"تغییر به حالت روز",dark:"تغییر به حالت شب"},en:{light:"Switch to light mode",dark:"Switch to dark mode"},ar:{light:"التبديل إلى الوضع الفاتح",dark:"التبديل إلى الوضع الداكن"}};document.querySelectorAll(".theme-toggle").forEach(b=>{b.textContent=v==="dark"?"☀":"☾";b.title=v==="dark"?names[lang].light:names[lang].dark;b.setAttribute("aria-label",b.title)})}
-let theme="dark";try{theme=localStorage.getItem("sfp-theme")==="light"?"light":"dark"}catch(e){}applyTheme(theme);
+let theme="light";try{theme=localStorage.getItem("sfp-theme")==="dark"?"dark":"light"}catch(e){}applyTheme(theme);
 document.querySelectorAll(".contact-form [name=countryCode],.contact-form [name=phone]").forEach(el=>el.addEventListener("input",()=>el.setCustomValidity("")));
 document.querySelectorAll(".contact-form").forEach(form=>form.addEventListener("submit",async e=>{
  e.preventDefault();const d=new FormData(form);const digits=s=>String(s||"").replace(/[۰-۹٠-٩]/g,ch=>{const p="۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(ch);return p<0?ch:String(p%10)}).replace(/\D/g,"");
@@ -291,6 +291,7 @@ document.addEventListener("keydown",event=>{
 });
 
 async function loadPublicCompanySettings(){try{const r=await fetch("https://sepahan-felez-pamir-admin.catgpt1405.workers.dev/api/public-content");if(!r.ok)return;const d=await r.json();const lang=document.documentElement.lang||"fa";for(const item of d.content||[]){const value=item["value_"+lang]||item.value_fa||"";if(!value)continue;document.querySelectorAll('[data-site-content="'+item.content_key+'"]').forEach(el=>{el.textContent=value;if(item.content_key==="company_phone")el.href="tel:"+value.replace(/[^+0-9]/g,"");if(item.content_key==="company_email")el.href="mailto:"+value;});}}catch(e){}}
-loadPublicCompanySettings();
 let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if(current)setLanguage(current);
+applyTheme(theme);
+loadPublicCompanySettings();
 })();
