@@ -295,6 +295,6 @@ let current="";try{current=localStorage.getItem("sfp-language")||""}catch(e){}if
 applyTheme(theme);
 loadPublicCompanySettings();
 /* Always show the language chooser on a first visit; remembered choices are reused afterwards. */
-if(!current)openPicker();
+openPicker();
 
 })();
